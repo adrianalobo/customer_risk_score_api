@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  risk-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - API_KEY=manus-secret-key-2026
+      - ENRICHMENT_PROVIDER=stub
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
